@@ -1,0 +1,57 @@
+:root { color-scheme: dark; font-family: system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #0b0f17; color: #dbe7f5; }
+main { max-width: 760px; margin: 0 auto; padding: 16px; }
+
+#face {
+  display: block; width: 100%; aspect-ratio: 912 / 596;
+  background: #000; border: 1px solid #2a3342; border-radius: 28px;
+  touch-action: manipulation; cursor: pointer;
+}
+
+#status { min-height: 1.5em; text-align: center; color: #9fb3cc; }
+section { background: #121826; border: 1px solid #202a3b; border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
+h2 { margin: 0 0 8px; font-size: 14px; color: #8ea3bf; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.row + .row { margin-top: 8px; }
+
+button, input[type=text], input[type=password] {
+  font: inherit; color: inherit; background: #1a2335; border: 1px solid #31405a; border-radius: 9px; padding: 8px 12px;
+}
+button { cursor: pointer; }
+button:hover { border-color: #4fd8e8; }
+button.primary { background: #0e5560; border-color: #19a9b8; }
+:focus-visible { outline: 2px solid #4fd8e8; outline-offset: 2px; }
+#key { flex: 1 1 220px; min-width: 0; }
+
+.field { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 14px; }
+.field input { flex: 1; min-width: 0; margin-left: auto; accent-color: #19d8e8; }
+.check { display: block; margin-top: 10px; font-size: 14px; }
+.note { margin: 8px 0 0; font-size: 12px; color: #8295b0; }
+.android-only { display: none; }
+body.android .android-only { display: flex; }
+body.android p.android-only, body.android label.android-only { display: block; }
+
+.choice button[aria-pressed=true] { background: #0e5560; border-color: #4fd8e8; box-shadow: inset 0 0 0 1px #4fd8e8; }
+
+#guide { margin-bottom: 10px; font-size: 14px; line-height: 1.55; }
+#guide summary { cursor: pointer; font-weight: 600; color: #6beaf0; padding: 4px 0; }
+#guide ol, #guide ul { padding-left: 20px; margin: 10px 0; }
+#guide li { margin-bottom: 6px; }
+body.android #guide li.android-only { display: list-item; }
+
+#off { display: none; }
+
+/* Chế độ màn hình sau: chỉ còn khuôn mặt và nút tắt, tràn toàn màn hình. */
+body.rear #off {
+  /* Vùng bấm rộng nhưng chỉ vẽ biểu tượng nhỏ trong góc, để không đè lên lông mày. */
+  display: grid; place-items: center; position: fixed; top: 1vw; right: 1.5vw;
+  width: 12vw; height: 12vw; padding: 0; background: none; border: 0; color: rgba(205, 222, 245, 0.55);
+}
+#off svg { width: 46%; height: 46%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+body.rear { user-select: none; }
+body.rear #face { touch-action: none; }
+body.rear { background: #000; overflow: hidden; }
+body.rear main { max-width: none; padding: 0; }
+body.rear #panel { display: none; }
+body.rear #face { width: 100vw; height: 100vh; aspect-ratio: auto; border: 0; border-radius: 0; }

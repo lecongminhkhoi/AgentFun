@@ -1,0 +1,17 @@
+# Công cụ build tải về (JDK, Android SDK...) và khoá ký thử
+tools/
+*.keystore
+*.jks
+
+# Kết quả build; file APK đính vào mục Releases chứ không đưa vào mã nguồn
+android/out/
+
+# Tệp riêng của máy / công cụ
+.DS_Store
+.claude/
+
+# Video tham khảo không thuộc dự án
+*.mp4
+
+# Bản thử cũ của nhân vật 3D, chưa dùng
+extras/
